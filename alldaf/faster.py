@@ -4,7 +4,8 @@ import threading
 import tkinter as tk
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from tkinter import ttk, filedialog, messagebox
+from tkinter import filedialog, messagebox
+from . import modern as ttk
 from .audio import speed_up
 from .config import BURGUNDY, CONVERT_WORKERS, CREAM, FFMPEG_INSTALL_CMD, GOLD, INK, MASECHTOS, PANEL, SPEED_MAX, SPEED_MIN, SPEED_STEP, shared
 from .net import make_ctx
@@ -34,7 +35,7 @@ class FasterMixin:
         def on_move(_=None):
             shown.set(speed_text(snap_speed(speed_var.get())))
 
-        tk.Scale(frm, from_=SPEED_MIN, to=SPEED_MAX, resolution=SPEED_STEP, orient="horizontal",
+        ttk.Scale(frm, from_=SPEED_MIN, to=SPEED_MAX, resolution=SPEED_STEP, orient="horizontal",
                  variable=speed_var, showvalue=False, length=260, command=on_move,
                  bg=CREAM, fg=INK, troughcolor="#e9dfc7", activebackground=GOLD, highlightthickness=0,
                  bd=0, sliderlength=18, width=12).grid(row=0, column=1, padx=10)

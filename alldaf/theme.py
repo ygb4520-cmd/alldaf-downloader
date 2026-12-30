@@ -28,6 +28,7 @@ def flash_window(root):
 def set_window_icon(root):
     try:
         img = tk.PhotoImage(file=str(resource_path("icon.png")))
+        root._iconbitmap_method_called = True  # stop CustomTkinter putting its own icon on the window
         root.iconphoto(True, img)
         root._icon_ref = img  # keep a reference so it isn't garbage-collected
     except Exception:
@@ -37,7 +38,7 @@ def set_window_icon(root):
 def apply_theme(root):
     style = ttk.Style(root)
     style.theme_use("clam")
-    root.configure(bg=CREAM)
+    root.configure(**({"fg_color": CREAM} if hasattr(root, "_fg_color") else {"bg": CREAM}))
 
     # Native ttk combobox popup colors.
     root.option_add("*TCombobox*Listbox.background", PANEL)

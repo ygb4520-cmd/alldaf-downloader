@@ -1,6 +1,7 @@
 """Adding and removing speakers."""
 import tkinter as tk
-from tkinter import ttk, messagebox, simpledialog
+from tkinter import messagebox, simpledialog
+from . import modern as ttk
 from .config import BURGUNDY, CREAM, GOLD, INK, PANEL
 from .net import ApiChanged, make_ctx, search_authors
 from .util import parse_author_id

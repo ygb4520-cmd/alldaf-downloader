@@ -8,7 +8,8 @@ import threading
 import tkinter as tk
 import webbrowser
 from pathlib import Path
-from tkinter import ttk, filedialog, messagebox
+from tkinter import filedialog, messagebox
+from . import modern as ttk
 from .config import BURGUNDY, CONFIG, CREAM, DEFAULT_SPEAKERS, GOLD, GOLD_LIGHT, INK, MASECHTOS, MUTED, PANEL, SPEED_MAX, SPEED_MIN, SPEED_STEP, VERSION, WORKERS, shared
 from .net import make_ctx
 from .theme import apply_theme, flash_window, set_window_icon
@@ -36,7 +37,7 @@ class App(SpeakerMixin, UpdateMixin, DownloadMixin, SpeedTestMixin, FasterMixin)
         apply_theme(root)
         root.title("AllDaf Shiur Downloader")
         root.geometry("700x740")
-        root.minsize(680, 680)
+        root.wm_minsize(680, 680)
 
         # Main window grid: the log takes any extra vertical space.
         f = ttk.Frame(root, padding=(16, 14, 16, 14))
@@ -123,10 +124,10 @@ class App(SpeakerMixin, UpdateMixin, DownloadMixin, SpeedTestMixin, FasterMixin)
         list_frame.columnconfigure(0, weight=1)
         list_frame.rowconfigure(0, weight=1)
         self.lb = tk.Listbox(
-            list_frame, height=8, exportselection=False,
+            list_frame, height=7, exportselection=False,
             activestyle="none", relief="flat", borderwidth=0,
             bg=PANEL, fg=INK, selectbackground=GOLD,
-            selectforeground=BURGUNDY, highlightthickness=1,
+            selectforeground=BURGUNDY, highlightthickness=0,
             highlightbackground="#e2d5bd", highlightcolor=GOLD,
             font=("Segoe UI", 10), selectborderwidth=0)
         self.lb.grid(row=0, column=0, sticky="nsew")
@@ -216,7 +217,7 @@ class App(SpeakerMixin, UpdateMixin, DownloadMixin, SpeedTestMixin, FasterMixin)
         self.bar = ttk.Progressbar(
             progress_section, maximum=100,
             style="Gold.Horizontal.TProgressbar")
-        self.bar.grid(row=0, column=0, sticky="ew", pady=(0, 7))
+        self.bar.grid(row=0, column=0, columnspan=2, sticky="ew", pady=(0, 7))
         self.status, self.current = tk.StringVar(value="Ready"), tk.StringVar()
         ttk.Label(progress_section, textvariable=self.status,
                   style="Status.TLabel").grid(row=1, column=0, sticky="w")
@@ -230,7 +231,7 @@ class App(SpeakerMixin, UpdateMixin, DownloadMixin, SpeedTestMixin, FasterMixin)
         speed_row = ttk.Frame(progress_section)
         speed_row.grid(row=3, column=0, columnspan=2, sticky="ew", pady=(6, 0))
         ttk.Label(speed_row, text="Playback speed", style="Field.TLabel").pack(side="left")
-        tk.Scale(speed_row, from_=SPEED_MIN, to=SPEED_MAX, resolution=SPEED_STEP, orient="horizontal",
+        ttk.Scale(speed_row, from_=SPEED_MIN, to=SPEED_MAX, resolution=SPEED_STEP, orient="horizontal",
                  variable=self.speed, showvalue=False, length=300, command=self.on_speed_change,
                  bg=CREAM, fg=INK, troughcolor="#e9dfc7", activebackground=GOLD, highlightthickness=0,
                  bd=0, sliderlength=18, width=12).pack(side="left", padx=10)
@@ -252,17 +253,17 @@ class App(SpeakerMixin, UpdateMixin, DownloadMixin, SpeedTestMixin, FasterMixin)
         log_frame.columnconfigure(0, weight=1)
         log_frame.rowconfigure(0, weight=1)
         self.log = tk.Text(
-            log_frame, height=8, state="disabled", wrap="word",
+            log_frame, height=5, state="disabled", wrap="word",
             relief="flat", borderwidth=0, bg=PANEL, fg=INK,
             insertbackground=INK, font=("Consolas", 9),
-            padx=8, pady=7, spacing1=2, spacing3=2)
+            padx=8, pady=7, spacing1=2, spacing3=2, highlightthickness=0)
         self.log.grid(row=0, column=0, sticky="nsew")
         log_scroll = ttk.Scrollbar(log_frame, command=self.log.yview)
         log_scroll.grid(row=0, column=1, sticky="ns")
         self.log.config(yscrollcommand=log_scroll.set)
 
         root.update_idletasks()
-        root.minsize(root.winfo_reqwidth(), root.winfo_reqheight())  # never smaller than its content
+        root.wm_minsize(root.winfo_reqwidth(), min(root.winfo_reqheight(), root.winfo_screenheight() - 90))  # never smaller than its content
         root.protocol("WM_DELETE_WINDOW", self.close)
         if self.cfg.get("seen_version") != VERSION:
             self.cfg["seen_version"] = VERSION

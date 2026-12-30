@@ -1,7 +1,7 @@
 """Update check, connection test and what's-new."""
 import tkinter as tk
 import urllib.request
-from tkinter import ttk
+from . import modern as ttk
 from .config import CHANGELOG, CREAM, GOLD, HEADERS, INK, LOG_FILE, PANEL, VERSION
 from .net import check_for_update, download_update, make_ctx
 

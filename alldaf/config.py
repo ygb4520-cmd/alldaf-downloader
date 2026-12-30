@@ -13,7 +13,7 @@ SEARCH_API = "https://alldaf.org/api/trpc/opensearch.all"
 HEADERS = {"User-Agent": "Mozilla/5.0"}
 
 
-VERSION = "1.22"  # bump this (and the release tag) when you publish a new .exe
+VERSION = "1.23"  # bump this (and the release tag) when you publish a new .exe
 
 
 REPO = "ygb4520-cmd/alldaf-downloader"
@@ -91,6 +91,7 @@ DEFAULT_SPEAKERS = [{"name": "Rabbi Zecharia Resnik", "id": 133821}]
 
 # Shown in the "What's new" window. Newest first. Add an entry for each release.
 CHANGELOG = [
+    ("1.23", ["New modern look with rounded buttons, boxes and sliders."]),
     ("1.22", ["If ffmpeg (needed for faster copies) is missing, a short setup box shows the install command with "
               "a Copy button instead of a plain warning."]),
     ("1.21", ["Faster copies show the speed right after the English title, for example "
