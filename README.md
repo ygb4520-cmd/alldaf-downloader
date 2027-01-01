@@ -9,7 +9,12 @@ Download `alldaf_downloader.exe` from the [latest release](https://github.com/yg
 and run it. Windows may show a SmartScreen warning because the exe isn't code-signed; each release also has a
 `.sha256` file so you can check the download. The app updates itself when a new release comes out.
 
-Or run from source (Python 3.8+, nothing to install): `python alldaf_downloader.py`
+Or run from source (Python 3.8+):
+
+```
+python -m pip install customtkinter==5.2.2
+python alldaf_downloader.py
+```
 
 ## Using it
 
@@ -34,6 +39,7 @@ Only tick **Skip SSL check** if a work/school proxy breaks secure connections. I
 | `util.py` | small helpers: filenames, daf numbers and ranges, titles, activity log |
 | `net.py` | alldaf.org search, GitHub update check and the self-updater |
 | `audio.py` | ffmpeg faster copies |
+| `modern.py` | rounded CustomTkinter widgets |
 | `theme.py` | window look, icon, taskbar flash |
 | `app.py` | the main window |
 | `speakers.py`, `updates.py`, `downloads.py`, `speedtest.py`, `faster.py` | the window's features, one file each |
@@ -41,6 +47,7 @@ Only tick **Skip SSL check** if a work/school proxy breaks secure connections. I
 ## Developing
 
 ```
+python -m pip install customtkinter==5.2.2
 python -m unittest discover -s tests
 ```
 
